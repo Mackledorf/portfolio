@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Title is set dynamically by main.js from CONFIG.ownerName.
+      Provide a fallback here in case JavaScript is unavailable.
+    -->
+    <title>Portfolio</title>
+    <meta name="description" content="Graphic Design Portfolio" />
+
+    <!-- Styles — customise css/style.css to change the visual design -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- ───────────────────────────── Header ─────────────────────────────── -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <h1 class="site-header__name" id="owner-name">Portfolio</h1>
+        <p class="site-header__title" id="owner-title"></p>
+        <nav class="site-nav" id="site-nav" aria-label="Portfolio sections">
+          <!--
+            Navigation links are generated dynamically by main.js
+            based on the channels defined in config.js.
+          -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- ─────────────────────────── Main content ─────────────────────────── -->
+    <main class="site-main" id="portfolio">
+      <!--
+        Each Are.na channel defined in config.js is rendered here as a
+        <section> element by main.js.
+      -->
+    </main>
+
+    <!-- ───────────────────────────── Footer ─────────────────────────────── -->
+    <footer class="site-footer">
+      <p class="site-footer__credit">
+        Content managed with <a href="https://www.are.na" target="_blank" rel="noopener noreferrer">Are.na</a>
+      </p>
+    </footer>
+
+    <!--
+      main.js is loaded as an ES module. ES modules are deferred by default,
+      so no additional defer/async attribute is required.
+    -->
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

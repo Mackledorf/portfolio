@@ -1,0 +1,286 @@
+/*
+ * style.css
+ * Base stylesheet for the portfolio.
+ *
+ * This file uses CSS custom properties (variables) so that colours,
+ * typography and spacing can all be changed from a single place.
+ *
+ * Replace or extend any section to match your visual identity.
+ */
+
+/* ─── Custom properties (design tokens) ─────────────────────────────────────── */
+
+:root {
+  /* Colours */
+  --color-bg:         #ffffff;
+  --color-text:       #111111;
+  --color-muted:      #666666;
+  --color-border:     #e0e0e0;
+  --color-accent:     #0000ff; /* update to your brand colour */
+
+  /* Typography */
+  --font-sans:        system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                      Helvetica, Arial, sans-serif;
+  --font-mono:        'Courier New', Courier, monospace;
+  --font-size-base:   1rem;
+  --font-size-sm:     0.875rem;
+  --font-size-lg:     1.25rem;
+  --font-size-xl:     2rem;
+  --line-height:      1.6;
+
+  /* Spacing */
+  --space-xs:         0.25rem;
+  --space-sm:         0.5rem;
+  --space-md:         1rem;
+  --space-lg:         2rem;
+  --space-xl:         4rem;
+
+  /* Layout */
+  --max-width:        1200px;
+  --grid-columns:     3;
+  --grid-gap:         var(--space-md);
+}
+
+/* ─── Reset / base ───────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* ─── Layout helpers ─────────────────────────────────────────────────────────── */
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+/* ─── Site header ────────────────────────────────────────────────────────────── */
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-lg);
+}
+
+.site-header__inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+.site-header__name {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site-header__title {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-xs);
+}
+
+.site-nav {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.site-nav a {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ─── Main content ───────────────────────────────────────────────────────────── */
+
+.site-main {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+  padding-block: var(--space-xl);
+}
+
+/* ─── Channel sections ───────────────────────────────────────────────────────── */
+
+.channel {
+  margin-bottom: var(--space-xl);
+}
+
+.channel__label {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.channel__loader,
+.channel__empty,
+.channel__error {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.channel__error {
+  color: #cc0000;
+}
+
+/* ─── Block grid ─────────────────────────────────────────────────────────────── */
+
+.blocks--grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  gap: var(--grid-gap);
+}
+
+.blocks--list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ─── Block base ─────────────────────────────────────────────────────────────── */
+
+.block {
+  overflow: hidden;
+}
+
+/* Image blocks */
+.block--image {
+  margin: 0;
+}
+
+.block--image img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.block__caption {
+  padding-block: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.block__title {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.block__description {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+/* Link blocks */
+.block--link a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  color: var(--color-text);
+}
+
+.block--link img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Text blocks */
+.block--text {
+  padding: var(--space-md);
+  background-color: #f9f9f9;
+  border: 1px solid var(--color-border);
+}
+
+.block__body {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height);
+  color: var(--color-text);
+}
+
+/* Attachment blocks */
+.block--attachment {
+  padding: var(--space-sm) 0;
+}
+
+.block__attachment-link {
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+}
+
+/* Channel reference blocks */
+.block--channel {
+  padding: var(--space-sm) 0;
+}
+
+/* ─── Site footer ────────────────────────────────────────────────────────────── */
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-lg);
+  text-align: center;
+}
+
+.site-footer__credit {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  :root {
+    --grid-columns: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --grid-columns: 1;
+    --space-xl: 2rem;
+  }
+
+  .site-header__inner,
+  .site-main {
+    padding-inline: var(--space-md);
+  }
+}
