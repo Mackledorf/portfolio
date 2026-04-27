@@ -13,7 +13,14 @@ import { getChannelContents } from './arena.js';
 // ─── Entry point ─────────────────────────────────────────────────────────────
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Bail out entirely when the dynamic shell is not present on the page.
+  // (The Are.na pipeline is currently paused; only pages that opt in by
+  //  including a <main id="portfolio"> container will be populated.)
+  if (!document.getElementById('portfolio')) return;
+
   populateIdentity();
+  populateSidebar();
+  populateBreadcrumb();
   renderSections();
 });
 
@@ -22,9 +29,115 @@ document.addEventListener('DOMContentLoaded', () => {
 function populateIdentity() {
   const nameEl = document.getElementById('owner-name');
   const titleEl = document.getElementById('owner-title');
-  if (nameEl) nameEl.textContent = CONFIG.ownerName;
-  if (titleEl) titleEl.textContent = CONFIG.ownerTitle;
-  document.title = `${CONFIG.ownerName} — Portfolio`;
+  if (nameEl) nameEl.textContent = CONFIG.ownerName || 'Portfolio';
+  if (titleEl) titleEl.textContent = CONFIG.ownerTitle || '';
+  document.title = CONFIG.ownerName
+    ? `${CONFIG.ownerName} — Portfolio`
+    : 'Portfolio';
+
+  const emailEl = document.getElementById('footer-email');
+  if (emailEl) {
+    if (CONFIG.email) {
+      emailEl.href = `mailto:${CONFIG.email}`;
+      emailEl.textContent = CONFIG.email;
+    } else {
+      emailEl.removeAttribute('href');
+      emailEl.textContent = '';
+    }
+  }
+}
+
+// ─── Sidebar ────────────────────────────────────────────────────────────────
+
+function populateSidebar() {
+  const nav = document.getElementById('site-nav');
+  if (nav) {
+    nav.replaceChildren();
+    CONFIG.channels.forEach((ch) => {
+      const a = document.createElement('a');
+      a.href = `#${ch.id ?? ch.slug}`;
+      a.textContent = ch.label ?? ch.slug;
+      a.className = 'sidebar__nav-link';
+      nav.appendChild(a);
+    });
+  }
+
+  const secondary = document.getElementById('secondary-nav');
+  if (secondary) {
+    secondary.replaceChildren();
+    (CONFIG.socials ?? []).forEach((link) => {
+      const a = document.createElement('a');
+      a.href = link.url || '#';
+      a.textContent = link.label ?? link.url ?? '';
+      a.className = 'sidebar__secondary-link';
+      if (link.external) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      secondary.appendChild(a);
+    });
+    if (CONFIG.shopUrl) {
+      const shop = document.createElement('a');
+      shop.href = CONFIG.shopUrl;
+      shop.textContent = 'Shop';
+      shop.target = '_blank';
+      shop.rel = 'noopener noreferrer';
+      shop.className = 'sidebar__secondary-link';
+      secondary.appendChild(shop);
+    }
+  }
+
+  const features = document.getElementById('features-list');
+  if (features) {
+    features.replaceChildren();
+    (CONFIG.featuresLinks ?? []).forEach((f) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = f.url || '#';
+      a.textContent = f.label ?? f.url ?? '';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      li.appendChild(a);
+      features.appendChild(li);
+    });
+    const featuresBlock = features.closest('.sidebar__features');
+    if (featuresBlock) {
+      featuresBlock.hidden = features.children.length === 0;
+    }
+  }
+
+  const ig = document.getElementById('instagram-link');
+  if (ig) {
+    if (CONFIG.instagramUrl) {
+      ig.href = CONFIG.instagramUrl;
+      ig.target = '_blank';
+      ig.rel = 'noopener noreferrer';
+    } else {
+      ig.hidden = true;
+    }
+  }
+}
+
+// ─── Breadcrumb (centered section list under hero) ──────────────────────────
+
+function populateBreadcrumb() {
+  const crumb = document.getElementById('section-breadcrumb');
+  if (!crumb) return;
+  crumb.replaceChildren();
+  CONFIG.channels.forEach((ch, i) => {
+    if (i > 0) {
+      const sep = document.createElement('span');
+      sep.className = 'content__breadcrumb-sep';
+      sep.textContent = '/';
+      sep.setAttribute('aria-hidden', 'true');
+      crumb.appendChild(sep);
+    }
+    const a = document.createElement('a');
+    a.href = `#${ch.id ?? ch.slug}`;
+    a.textContent = (ch.label ?? ch.slug).toUpperCase();
+    a.className = 'content__breadcrumb-link';
+    crumb.appendChild(a);
+  });
 }
 
 // ─── Section rendering ───────────────────────────────────────────────────────
@@ -33,12 +146,25 @@ async function renderSections() {
   const main = document.getElementById('portfolio');
   if (!main) return;
 
-  for (const channelConfig of CONFIG.channels) {
+  for (let i = 0; i < CONFIG.channels.length; i++) {
+    const channelConfig = CONFIG.channels[i];
     const section = createSectionSkeleton(channelConfig);
     main.appendChild(section);
 
+    if (i < CONFIG.channels.length - 1) {
+      const hr = document.createElement('hr');
+      hr.className = 'section-divider';
+      main.appendChild(hr);
+    }
+
+    const slug = channelConfig.slug;
+    if (!slug || slug === 'REPLACE_WITH_ARENA_SLUG') {
+      renderPlaceholderState(section);
+      continue;
+    }
+
     try {
-      const blocks = await getChannelContents(channelConfig.slug, {
+      const blocks = await getChannelContents(slug, {
         accessToken: CONFIG.arenaAccessToken || null,
       });
       renderBlocks(section, blocks, channelConfig.layout ?? 'grid');
@@ -55,19 +181,27 @@ async function renderSections() {
  * @returns {HTMLElement}
  */
 function createSectionSkeleton(channelConfig) {
+  const layout = channelConfig.layout ?? 'grid';
   const section = document.createElement('section');
-  section.className = `channel channel--${channelConfig.layout ?? 'grid'}`;
+  section.className = `channel channel--${layout}`;
   section.dataset.slug = channelConfig.slug;
+  if (channelConfig.id) section.id = channelConfig.id;
 
   const heading = document.createElement('h2');
   heading.className = 'channel__label';
   heading.textContent = channelConfig.label ?? channelConfig.slug;
+  section.appendChild(heading);
+
+  if (channelConfig.description) {
+    const desc = document.createElement('p');
+    desc.className = 'channel__description';
+    desc.textContent = channelConfig.description;
+    section.appendChild(desc);
+  }
 
   const loader = document.createElement('p');
   loader.className = 'channel__loader';
   loader.textContent = 'Loading…';
-
-  section.appendChild(heading);
   section.appendChild(loader);
 
   return section;
@@ -92,6 +226,15 @@ function renderBlocks(section, blocks, layout) {
     return;
   }
 
+  if (layout === 'spotlight') {
+    renderSpotlight(section, blocks);
+    return;
+  }
+  if (layout === 'alternating') {
+    renderAlternating(section, blocks);
+    return;
+  }
+
   const container = document.createElement('div');
   container.className = `blocks blocks--${layout}`;
 
@@ -101,6 +244,49 @@ function renderBlocks(section, blocks, layout) {
   });
 
   section.appendChild(container);
+}
+
+/**
+ * Spotlight layout: first block rendered large/centered as the feature,
+ * remaining blocks rendered as alternating wide rows.
+ * Carousel/autoplay behaviour is intentionally deferred — see data-todo.
+ */
+function renderSpotlight(section, blocks) {
+  const [feature, ...rest] = blocks;
+
+  const featureWrap = document.createElement('div');
+  featureWrap.className = 'blocks blocks--spotlight';
+  featureWrap.dataset.todo = 'carousel';
+  const featureEl = renderBlock(feature);
+  if (featureEl) {
+    featureEl.classList.add('block--feature');
+    featureWrap.appendChild(featureEl);
+  }
+  section.appendChild(featureWrap);
+
+  if (rest.length) {
+    const altWrap = document.createElement('div');
+    altWrap.className = 'blocks blocks--alternating';
+    rest.forEach((b, i) => {
+      const el = renderBlock(b);
+      if (!el) return;
+      el.classList.add(i % 2 === 0 ? 'block--left' : 'block--right');
+      altWrap.appendChild(el);
+    });
+    section.appendChild(altWrap);
+  }
+}
+
+function renderAlternating(section, blocks) {
+  const wrap = document.createElement('div');
+  wrap.className = 'blocks blocks--alternating';
+  blocks.forEach((b, i) => {
+    const el = renderBlock(b);
+    if (!el) return;
+    el.classList.add(i % 2 === 0 ? 'block--left' : 'block--right');
+    wrap.appendChild(el);
+  });
+  section.appendChild(wrap);
 }
 
 /**
@@ -134,12 +320,16 @@ function renderImageBlock(block) {
   item.className = 'block block--image';
   item.dataset.id = block.id;
 
-  const img = document.createElement('img');
-  img.src = block.image?.display?.url ?? block.image?.original?.url ?? '';
-  img.alt = block.title ?? block.description ?? '';
-  img.loading = 'lazy';
-
-  item.appendChild(img);
+  const url = block.image?.display?.url ?? block.image?.original?.url ?? '';
+  if (url) {
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = block.title ?? block.description ?? '';
+    img.loading = 'lazy';
+    item.appendChild(img);
+  } else {
+    item.appendChild(createPlaceholderSVG(block.title ?? 'Image'));
+  }
 
   if (block.title || block.description) {
     const caption = document.createElement('figcaption');
@@ -335,4 +525,70 @@ function renderError(section, err) {
   section.appendChild(message);
 
   console.error('[portfolio]', err);
+}
+
+// ─── Placeholder state (channel slug not yet filled in) ─────────────────────
+
+function renderPlaceholderState(section) {
+  const loader = section.querySelector('.channel__loader');
+  if (loader) loader.remove();
+
+  const message = document.createElement('p');
+  message.className = 'channel__placeholder';
+  message.textContent =
+    'Add an Are.na channel slug in config.js to populate this section.';
+  section.appendChild(message);
+
+  // Render a few neutral SVG tiles so the layout reads visually.
+  const tiles = document.createElement('div');
+  tiles.className = 'blocks blocks--grid blocks--placeholder';
+  for (let i = 0; i < 3; i++) {
+    const fig = document.createElement('figure');
+    fig.className = 'block block--image block--placeholder';
+    fig.appendChild(createPlaceholderSVG(`#${i + 1}`));
+    tiles.appendChild(fig);
+  }
+  section.appendChild(tiles);
+}
+
+// ─── Inline SVG placeholder ─────────────────────────────────────────────────
+
+function createPlaceholderSVG(label = '') {
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 4 3');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  svg.setAttribute('class', 'placeholder-svg');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', label || 'Placeholder image');
+
+  const rect = document.createElementNS(svgNS, 'rect');
+  rect.setAttribute('width', '4');
+  rect.setAttribute('height', '3');
+  rect.setAttribute('fill', '#ececec');
+  svg.appendChild(rect);
+
+  // diagonal hairline so the empty state is visibly intentional
+  const line = document.createElementNS(svgNS, 'line');
+  line.setAttribute('x1', '0');
+  line.setAttribute('y1', '0');
+  line.setAttribute('x2', '4');
+  line.setAttribute('y2', '3');
+  line.setAttribute('stroke', '#dcdcdc');
+  line.setAttribute('stroke-width', '0.01');
+  svg.appendChild(line);
+
+  if (label) {
+    const text = document.createElementNS(svgNS, 'text');
+    text.setAttribute('x', '2');
+    text.setAttribute('y', '1.6');
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('font-size', '0.18');
+    text.setAttribute('fill', '#999');
+    text.setAttribute('font-family', 'Inter, system-ui, sans-serif');
+    text.textContent = label;
+    svg.appendChild(text);
+  }
+
+  return svg;
 }

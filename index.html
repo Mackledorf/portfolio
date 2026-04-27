@@ -1,53 +1,478 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!--
-      Title is set dynamically by main.js from CONFIG.ownerName.
-      Provide a fallback here in case JavaScript is unavailable.
-    -->
-    <title>Portfolio</title>
-    <meta name="description" content="Graphic Design Portfolio" />
+  <!DOCTYPE html>
+  <html lang="en" data-predefined-style="true" data-css-presets="true" data-css-preset data-typography-preset>
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+      <title>Diego Rios</title>
+      <meta name="description" content="Portfolio template" />
+      <link rel="stylesheet" href="css/style.css" />
+      <style>
+        /* Logo-specific smooth scrolling */
+        .logo-link {
+          scroll-behavior: smooth;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="main_container">
+        <div class="pinned pinned_top desktop-only">
+          <div class="page_container overlay fixed left-nav-page" local-style="28622818">
+            <div class="page container container_width clearfix">
+              <bodycopy class="bodycopy content content_padding">
+                <div class="page_content">
+                  <div class="vertical"></div>
+                  <br />
+                  <div style="text-align: center; margin-right:4%">
+                    <a href="#about" class="logo-link">
+                      <br />
+                      <small><img src="assets/logo.svg" style="width: 85%; height: auto;" alt="Logo" /></small><br />
+                      <br />
+                      <small>Diego Julius Rios Highers</small><br />
+                      <br />
+                      <br />
+                    </a>
+                  </div>
+                  <hr />
+                  <h1>Designer</h1>
+                  <hr />
+                  <small><a href="#designer-utk-ccdae" rel="history">UTK CCDAE</a></small><br />
+                  <small><a href="#designer-bylt-basics" rel="history">BYLT Basics</a></small><br />
+                  <small><a href="#designer-jukebox" rel="history">Jukebox</a></small><br />
+                  <hr />
+                  <h1>Creator</h1>
+                  <hr />
+                  <small><a href="#creator-bulletin" rel="history">Bulletin</a></small><br />
+                  <small><a href="#creator-keycap-design" rel="history">Keycap Design</a></small><br />
+                  <small><a href="#creator-creative-posters" rel="history">Creative Posters</a></small><br />
+                  <small><a href="#creator-empty-project" rel="history">empty project</a></small><br />
+                  <hr />
+                  <h1>Student</h1>
+                  <hr />
+                  <small>
+                    <a href="#student-helvetica-type-specimen" rel="history">Helvetica Type Specimen</a><br />
+                    <a href="#student-postcard-typology" rel="history">Postcard Typology</a><br />
+                    <a href="#student-museum-pamphlets" rel="history">Museum Pamphlets</a><br />
+                    <a href="#student-new-york-city-postcards" rel="history">New York City Postcards</a><br />
+                    <a href="#student-hippie-staged-photography" rel="history">Hippie Staged Photography</a><br />
+                    <a href="#student-bulletin" rel="history">Bulletin</a>  
+                    <a href="#student-bulletin" rel="history">Magazine Spread</a>  
+                  </small>
+                  <br />
+                  <hr />
+                  <div grid-row="" grid-pad="0.5" grid-gutter="1">
+                    <div grid-col="x12" grid-pad="0.5"><h2><a href="https://www.instagram.com/djrios06" target="_blank">Instagram</a></h2></div>
+                  </div>
+                  <hr />
+                  <div grid-row="" grid-pad="0.5" grid-gutter="1">
+                    <div grid-col="x12" grid-pad="0.5"><h2><a href="https://www.linkedin.com/in/djrios06/" target="_blank">LinkedIn</a></h2></div>
+                  </div>
+                  <hr />
+                  <div grid-row="" grid-pad="0.5" grid-gutter="1">
+                    <div grid-col="x12" grid-pad="0.5"><h2><a href="assets/resume.pdf" target="_blank">R&eacute;sum&eacute;</a></h2></div>
+                  </div>
+                  <hr />
+                  <div grid-row="" grid-pad="0.5" grid-gutter="1">
+                    <div grid-col="x12" grid-pad="0.5"><h2><a href="https://www.instagram.com/djrios06" target="_blank">Contact</a></h2></div>
+                  </div>
+                  <hr />
+                  <!-- <span class="media-placeholder media-placeholder--nav-thumb" style="--w:2001;--h:2001;"></span><br />
+                  <hr /> -->
+                  <h1></h1>
+                </div>
+              </bodycopy>
+            </div>
+          </div>
+        </div>
 
-    <!-- Styles — customise css/style.css to change the visual design -->
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
+        <div class="pinned pinned_top mobile-only">
+          <div class="page_container overlay fixed mobile-top-page" local-style="28622822">
+            <div class="page container container_width clearfix">
+              <button class="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
+              <div class="mobile-nav-backdrop"></div>
+              <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+                <hr />
+                <h1>Designer</h1>
+                <hr />
+                <small><a href="#designer-utk-ccdae" rel="history">UTK CCDAE</a></small><br />
+                <small><a href="#designer-bylt-basics" rel="history">BYLT Basics</a></small><br />
+                <small><a href="#designer-jukebox" rel="history">Jukebox</a></small><br />
+                <hr />
+                <h1>Creator</h1>
+                <hr />
+                <small><a href="#creator-bulletin" rel="history">Bulletin</a></small><br />
+                <small><a href="#creator-keycap-design" rel="history">Keycap Design</a></small><br />
+                <small><a href="#creator-creative-posters" rel="history">Creative Posters</a></small><br />
+                <small><a href="#creator-empty-project" rel="history">empty project</a></small><br />
+                <hr />
+                <h1>Student</h1>
+                <hr />
+                <small>
+                  <a href="#student-helvetica-type-specimen" rel="history">Helvetica Type Specimen</a><br />
+                  <a href="#student-postcard-typology" rel="history">Postcard Typology</a><br />
+                  <a href="#student-museum-pamphlets" rel="history">Museum Pamphlets</a><br />
+                  <a href="#student-new-york-city-postcards" rel="history">New York City Postcards</a><br />
+                  <a href="#student-hippie-staged-photography" rel="history">Hippie Staged Photography</a><br />
+                  <a href="#student-bulletin" rel="history">Bulletin</a>
+                </small>
+                <hr />
+                <h2><a href="#about" rel="history">About</a></h2>
+                <hr />
+                <h2><a href="https://www.instagram.com/djrios06" target="_blank">Contact</a></h2>
+                <hr />
+                <h2><a href="https://www.instagram.com/djrios06" target="_blank">Instagram</a></h2>
+                <hr />
+                <h2><a href="https://www.linkedin.com/in/djrios06/" target="_blank">LinkedIn</a></h2>
+                <hr />
+              </nav>
+            </div>
+          </div>
+        </div>
 
-  <body>
-    <!-- ───────────────────────────── Header ─────────────────────────────── -->
-    <header class="site-header">
-      <div class="site-header__inner">
-        <h1 class="site-header__name" id="owner-name">Portfolio</h1>
-        <p class="site-header__title" id="owner-title"></p>
-        <nav class="site-nav" id="site-nav" aria-label="Portfolio sections">
-          <!--
-            Navigation links are generated dynamically by main.js
-            based on the channels defined in config.js.
-          -->
-        </nav>
+        <div class="content_container">
+          <div class="page_container home-page" local-style="28622845">
+            <div class="page container container_width clearfix">
+              <bodycopy class="bodycopy content content_padding">
+                <div class="page_content">
+                  <projectcontent>
+                    <section class="portfolio-section portfolio-section--intro" id="recent-work">
+                      <br />
+                      <div style="text-align: center;">
+                        <div grid-row="" grid-pad="2" grid-gutter="4" grid-responsive="">
+                          <div grid-col="x12" grid-pad="2">
+                            <br /><br /><br /><br /><br /><br /><br /><br /><br />
+                            <span class="media-placeholder media-placeholder--hero" style="--w:2148;--h:821;"></span><br />
+                            <br />
+                            <small class="recent-work-label">Recent Work</small><br /><br /><br /><br />
+                            <br />
+                            <br />  
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                    <section class="portfolio-section portfolio-section--about" id="about" aria-labelledby="about-title">
+                      <div class="about-shell">
+                        <div class="about-kicker"><small>About</small></div>
+                        <div class="about-lead">
+                          <h1 id="about-title">Most design ages poorly. I'm trying to &#64257;gure out <i>why</i>.</h1>
+                        </div>
+                        <div class="about-copy">
+                          <p>As a multidisciplinary designer, I find myself most interested in the gap between what something says it is and how people actually use it.</p>
+                          <p>I’m drawn to work that has to survive context: complex systems, dynamic audiences, evolving taste. I use design to study what people notice, what they ignore, and what keeps meaning after the surface wears off.</p><br />
+                          <br />
+                        </div>
+                        <div class="about-identity" aria-label="Design traits">
+                          <div class="about-studio-mark" aria-hidden="true">
+                            <span class="about-studio-mark__ring about-studio-mark__ring--yellow"></span>
+                            <span class="about-studio-mark__ring about-studio-mark__ring--paper"></span>
+                            <span class="about-studio-mark__slab"></span>
+                            <span class="about-studio-mark__dot"></span>
+                            <span class="about-studio-mark__caption">WHY?</span>
+                          </div>
+                          <ul class="about-notes" aria-label="Design disciplines">
+                            <li class="about-note about-note--type"><span>CULTURE</span></li>
+                            <li class="about-note about-note--identity"><span>IDENTITY</span></li>
+                            <li class="about-note about-note--motion"><span>SOCIETY</span></li>
+                            <li class="about-note about-note--web"><span>INTENTION</span></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="portfolio-category" id="designer">
+                      <br /><br /><br />
+                      <hr />
+                      <h1>Designer</h1>
+                      <hr /><br />
+
+                      <article class="portfolio-project" id="designer-utk-ccdae">
+                        <div class="portfolio-project__header">
+                          <h2>Center for Career Development and Academic Exploration &#40;CCDAE&#41;</h2>
+                          <small><i>October 2024-Present / University of Tennessee, Knoxville / Graphic Design Student Assistant</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5">
+                            <span class="media-placeholder" style="--w:4692;--h:5864;"></span>
+                            <span class="media-placeholder" style="--w:6000;--h:6000;"></span>
+                          </div>
+                          <div grid-col="x10" grid-pad="0.5">
+                            <span class="media-placeholder" style="--w:1143;--h:968;"></span>
+                            <span class="media-placeholder" style="--w:2251;--h:2813;"></span>
+                          </div>
+                          <div grid-col="x10" grid-pad="0.5">
+                            <span class="media-placeholder" style="--w:5343;--h:5712;"></span>
+                            <span class="media-placeholder" style="--w:2500;--h:2500;"></span>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="portfolio-project" id="designer-bylt-basics">
+                        <div class="portfolio-project__header">
+                          <h2>BYLT Basics</h2>
+                          <small><i>June-July 2024&semi; January-March 2025 / Creative Marketing Intern / Irvine, CA</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5">
+                            <span class="media-placeholder" style="--w:480;--h:416;"></span>
+                            <span class="media-placeholder" style="--w:1500;--h:2000;"></span>
+                          </div>
+                          <div grid-col="x10" grid-pad="0.5">
+                            <span class="media-placeholder" style="--w:4317;--h:5081;"></span>
+                            <span class="media-placeholder" style="--w:2716;--h:1830;"></span>
+                          </div>
+                          <div grid-col="x10" grid-pad="0.5">
+                            <span class="media-placeholder" style="--w:3528;--h:4410;"></span>
+                            <span class="media-placeholder" style="--w:1668;--h:2388;"></span>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="portfolio-project" id="designer-jukebox">
+                        <div class="portfolio-project__header">
+                          <h2>Jukebox</h2>
+                          <small><i>2025 / Logo &amp; Branding / <a href="https://apps.apple.com/us/app/jukebox-music-reviews/id6760249558" target="_blank" style="color: #ff8faa; text-decoration: underline;">Now on the app store!</a></i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5">
+                            <span class="media-placeholder" style="--w:2000;--h:2000;"></span>
+                            <span class="media-placeholder" style="--w:2562;--h:1924;"></span>
+                          </div>
+                          <div grid-col="x10" grid-pad="0.5">
+                            <span class="media-placeholder" style="--w:1400;--h:788;"></span>
+                            <span class="media-placeholder" style="--w:1080;--h:1080;"></span>
+                          </div>
+                          <div grid-col="x10" grid-pad="0.5">
+                            <span class="media-placeholder" style="--w:1920;--h:1080;"></span>
+                            <span class="media-placeholder" style="--w:1080;--h:629;"></span>
+                          </div>
+                        </div>
+                      </article>
+                    </section>
+
+                    <section class="portfolio-category" id="creator">
+                      <br /><br /><br />
+                      <hr />
+                      <h1>Creator</h1>
+                      <hr /><br />
+
+                      <article class="portfolio-project" id="creator-bulletin">
+                        <div class="portfolio-project__header">
+                          <h2>Bulletin</h2>
+                          <small><i>Creator / project placeholder</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2736;--h:3648;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2001;--h:2319;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2048;--h:1366;"></span></div>
+                        </div>
+                      </article>
+
+                      <article class="portfolio-project" id="creator-keycap-design">
+                        <div class="portfolio-project__header">
+                          <h2>Keycap Design</h2>
+                          <small><i>Creator / project placeholder</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media portfolio-project__media--tiles">
+                          <div grid-col="x10" grid-pad="0.5">
+                            <div class="image-gallery image-gallery--placeholder"><span class="media-placeholder" style="--w:480;--h:480;"></span><span class="media-placeholder" style="--w:480;--h:480;"></span><span class="media-placeholder" style="--w:480;--h:480;"></span></div>
+                          </div>
+                          <div grid-col="x10" grid-pad="0.5">
+                            <div class="image-gallery image-gallery--placeholder"><span class="media-placeholder" style="--w:480;--h:480;"></span><span class="media-placeholder" style="--w:480;--h:480;"></span><span class="media-placeholder" style="--w:480;--h:480;"></span></div>
+                          </div>
+                          <div grid-col="x10" grid-pad="0.5">
+                            <div class="image-gallery image-gallery--placeholder"><span class="media-placeholder" style="--w:480;--h:480;"></span><span class="media-placeholder" style="--w:480;--h:480;"></span><span class="media-placeholder" style="--w:480;--h:480;"></span></div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <article class="portfolio-project" id="creator-creative-posters">
+                        <div class="portfolio-project__header">
+                          <h2>Creative Posters</h2>
+                          <small><i>Creator / project placeholder</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1170;--h:1434;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:3456;--h:2004;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1170;--h:1607;"></span></div>
+                        </div>
+                      </article>
+
+                      <article class="portfolio-project" id="creator-empty-project">
+                        <div class="portfolio-project__header">
+                          <h2>empty project</h2>
+                          <small><i>Creator / project placeholder</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:742;--h:570;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2715;--h:975;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:4693;--h:5863;"></span></div>
+                        </div>
+                      </article>
+                    </section>
+
+                    <section class="portfolio-category" id="student">
+                      <br /><br /><br />
+                      <hr />
+                      <h1>Student</h1>
+                      <hr /><br />
+
+                      <article class="portfolio-project" id="student-helvetica-type-specimen">
+                        <div class="portfolio-project__header">
+                          <h2>Helvetica Type Specimen</h2>
+                          <small><i>Student / project placeholder</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1080;--h:1350;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:4950;--h:7020;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1080;--h:963;"></span></div>
+                        </div>
+                      </article>
+
+                      <article class="portfolio-project" id="student-postcard-typology">
+                        <div class="portfolio-project__header">
+                          <h2>Postcard Typology</h2>
+                          <small><i>Student / project placeholder</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2251;--h:2813;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2251;--h:2814;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:480;--h:380;"></span></div>
+                        </div>
+                      </article>
+
+                      <article class="portfolio-project" id="student-museum-pamphlets">
+                        <div class="portfolio-project__header">
+                          <h2>Museum Pamphlets</h2>
+                          <small><i>Student / project placeholder</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1288;--h:1876;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2388;--h:1668;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:636;--h:358;"></span></div>
+                        </div>
+                      </article>
+
+                      <article class="portfolio-project" id="student-new-york-city-postcards">
+                        <div class="portfolio-project__header">
+                          <h2>New York City Postcards</h2>
+                          <small><i>Student / project placeholder</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1440;--h:1440;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:4557;--h:1635;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2480;--h:3508;"></span></div>
+                        </div>
+                      </article>
+
+                      <article class="portfolio-project" id="student-hippie-staged-photography">
+                        <div class="portfolio-project__header">
+                          <h2>Hippie Staged Photography</h2>
+                          <small><i>Student / project placeholder</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:809;--h:1218;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:900;--h:1200;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1920;--h:1400;"></span></div>
+                        </div>
+                      </article>
+
+                      <article class="portfolio-project" id="student-bulletin">
+                        <div class="portfolio-project__header">
+                          <h2>Bulletin</h2>
+                          <small><i>Student / project placeholder</i></small>
+                        </div>
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:3081;--h:2761;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1697;--h:2000;"></span></div>
+                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:3840;--h:2160;"></span></div>
+                        </div>
+                      </article>
+                    </section>
+                  </projectcontent>
+                </div>
+              </bodycopy>
+            </div>
+          </div>
+        </div>
+
+        <div class="pinned pinned_bottom mobile-only">
+          <div class="page_container overlay fixed mobile-bottom-page" local-style="28675200">
+            <div class="page container container_width clearfix">
+            </div>
+          </div>
+        </div>
       </div>
-    </header>
+    </body>
+    <script>
+      // Custom smooth scroll function to control speed
+      function smoothScrollToElement(elementId, duration) {
+        const targetElement = document.getElementById(elementId);
+        if (!targetElement) return;
 
-    <!-- ─────────────────────────── Main content ─────────────────────────── -->
-    <main class="site-main" id="portfolio">
-      <!--
-        Each Are.na channel defined in config.js is rendered here as a
-        <section> element by main.js.
-      -->
-    </main>
+        const start = window.pageYOffset;
+        const startTime = 'now' in window.performance ? performance.now() : new Date().getTime();
+        
+        // Account for CSS scroll-margin-top to match browser's native jump behavior
+        const style = window.getComputedStyle(targetElement);
+        const scrollMarginTop = parseFloat(style.scrollMarginTop) || 0;
+        const destination = targetElement.getBoundingClientRect().top + window.pageYOffset - scrollMarginTop;
 
-    <!-- ───────────────────────────── Footer ─────────────────────────────── -->
-    <footer class="site-footer">
-      <p class="site-footer__credit">
-        Content managed with <a href="https://www.are.na" target="_blank" rel="noopener noreferrer">Are.na</a>
-      </p>
-    </footer>
+        function scroll() {
+          const now = 'now' in window.performance ? performance.now() : new Date().getTime();
+          const time = Math.min(1, ((now - startTime) / duration));
+          const timeFunction = time * (2 - time); // easeOutQuad
+          window.scroll(0, Math.ceil((timeFunction * (destination - start)) + start));
 
-    <!--
-      main.js is loaded as an ES module. ES modules are deferred by default,
-      so no additional defer/async attribute is required.
-    -->
-    <script type="module" src="js/main.js"></script>
-  </body>
-</html>
+          if (Math.abs(window.pageYOffset - destination) < 1 || (time >= 1)) {
+            return;
+          }
+          requestAnimationFrame(scroll);
+        }
+        scroll();
+      }
+
+      // Force slower smooth scroll ONLY for the logo link to the About section
+      document.querySelector('.logo-link').addEventListener('click', function(e) {
+        e.preventDefault();
+        smoothScrollToElement('about', 750); 
+        // Update URL
+        history.pushState(null, null, '#about');
+      });
+
+      const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      function setMobileNavOpen(isOpen) {
+        if (!mobileMenuToggle || !mobileNav) return;
+        mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+        mobileNav.hidden = !isOpen;
+        document.body.classList.toggle('mobile-nav-open', isOpen);
+      }
+
+      if (mobileMenuToggle && mobileNav) {
+        mobileMenuToggle.addEventListener('click', function() {
+          setMobileNavOpen(mobileMenuToggle.getAttribute('aria-expanded') !== 'true');
+        });
+
+        mobileNav.addEventListener('click', function(event) {
+          if (event.target.closest('a')) {
+            setMobileNavOpen(false);
+          }
+        });
+
+        document.querySelector('.mobile-nav-backdrop').addEventListener('click', function() {
+          setMobileNavOpen(false);
+        });
+
+        document.addEventListener('keydown', function(event) {
+          if (event.key === 'Escape') {
+            setMobileNavOpen(false);
+          }
+        });
+      }
+    </script>
+  </html>
