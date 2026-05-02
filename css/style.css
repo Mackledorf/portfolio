@@ -358,18 +358,10 @@ projectcontent {
   width: 100%;
 }
 
-.recent-work-label {
-  font-family: var(--font-mono) !important;
-}
-
 .portfolio-section,
 .portfolio-category,
 .portfolio-project {
   scroll-margin-top: 4rem;
-}
-
-.portfolio-section--intro {
-  margin-bottom: 5.5rem;
 }
 
 .portfolio-section--about {
@@ -657,6 +649,35 @@ projectcontent {
   margin-top: 0.5rem;
 }
 
+.portfolio-project__image {
+  margin: 0;
+}
+
+.portfolio-project__image + .portfolio-project__image {
+  margin-top: 0.5rem;
+}
+
+.portfolio-project__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portfolio-project__media-state {
+  margin: 0;
+}
+
+.portfolio-project__description {
+  max-width: 48rem;
+  margin-top: 1.2rem;
+  border-top: 1px solid #000;
+  padding-top: 0.65rem;
+}
+
+.portfolio-project__description p {
+  margin: 0.45rem 0 0;
+}
+
 .portfolio-project__media .image-gallery--placeholder .media-placeholder + .media-placeholder {
   margin-top: 0.5rem;
 }
@@ -667,6 +688,159 @@ projectcontent {
 
 .portfolio-project__media--tiles .image-gallery--placeholder {
   display: block;
+}
+
+.student-projects {
+  width: 100%;
+}
+
+.student-project__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+}
+
+.student-project__media {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.student-project__media[aria-busy="true"] {
+  opacity: 0.72;
+}
+
+.student-project__copy {
+  border-top: 1px solid #000;
+  padding-top: 0.65rem;
+}
+
+.student-project__header {
+  margin-bottom: 1.35rem;
+}
+
+.student-project__meta {
+  display: block;
+}
+
+.student-project__copy-section {
+  border-top: 1px solid #000;
+  padding-top: 0.65rem;
+  margin-top: 1rem;
+}
+
+.student-project__copy-section small {
+  display: block;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+}
+
+.student-project__copy-section p {
+  margin: 0;
+  font-size: clamp(1rem, 1.7vw, 1.45rem);
+  line-height: 1.14;
+}
+
+.student-project__image,
+.student-project__placeholder {
+  min-width: 0;
+}
+
+.student-project__image img,
+.student-project__placeholder {
+  display: block;
+  width: 100%;
+}
+
+.student-project__placeholder {
+  position: relative;
+}
+
+.student-project__placeholder::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+}
+
+.student-project__details,
+.student-project__extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.student-project__media--poster-detail {
+  display: block;
+}
+
+.student-project__media--poster-detail img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.student-project__media--poster-detail .student-project__primary-image {
+  width: 100%;
+}
+
+.student-project__media--poster-detail .student-project__details {
+  grid-template-columns: 1fr;
+}
+
+.student-project__media--single-artifact .student-project__details {
+  margin-top: 0.25rem;
+}
+
+.student-project__media--pamphlet-pairs {
+  gap: 0.65rem;
+}
+
+.student-project__pair {
+  display: block;
+}
+
+.student-project__pair img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.student-project__pair img + img {
+  margin-top: 0.5rem;
+}
+
+.student-project__postcard-series {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.student-project__postcard {
+  width: 100%;
+}
+
+.student-project__postcard img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.student-project__media--photo-feature,
+.student-project__media--spread-focus {
+  align-content: start;
+}
+
+.student-project__media--spread-focus .student-project__placeholder,
+.student-project__media--spread-focus .student-project__image img {
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
 }
 
 .desktop-only {
@@ -766,6 +940,25 @@ projectcontent {
     display: none;
   }
 
+  .mobile-nav__identity {
+    display: block;
+    margin: 0 0 1.1rem;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .mobile-nav__identity img {
+    display: block;
+    width: min(16rem, 78%);
+    height: auto;
+    margin: 0 auto 0.7rem;
+  }
+
+  .mobile-nav__identity small {
+    display: block;
+    margin: 0;
+  }
+
   .mobile-nav-backdrop {
     position: fixed;
     inset: 0;
@@ -839,10 +1032,6 @@ projectcontent {
 }
 
 @media (max-width: 600px) {
-  .portfolio-section--intro {
-    margin-bottom: 3.5rem;
-  }
-
   .portfolio-section--about {
     margin-bottom: 4rem;
   }
@@ -924,13 +1113,96 @@ projectcontent {
     margin-top: 3.5rem;
   }
 
+  .student-project__layout,
+  .student-project--spread-focus .student-project__layout,
+  .student-project--postcard-series .student-project__layout {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .student-project__copy {
+    padding-top: 0.75rem;
+  }
+
+  .student-project__copy-section p {
+    font-size: 1.08rem;
+    line-height: 1.18;
+  }
+
   [grid-responsive] [grid-col] {
     width: 100%;
     flex: none;
+  }
+
+  [grid-responsive] .portfolio-project__media-column[grid-col="x11"] {
+    width: 50%;
   }
 
   .mobile-top-page .container_width,
   .mobile-bottom-page .container_width {
     width: 77%;
   }
+}
+
+@media (max-width: 600px) {
+  .student-project__media--poster-detail,
+  .student-project__pair,
+  .student-project__details,
+  .student-project__extras {
+    grid-template-columns: 1fr;
+  }
+
+  .student-project__postcard {
+    width: 100%;
+    transform: none;
+  }
+}
+
+/* Improved Lightbox Styles for All Orientations */
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  cursor: zoom-out;
+}
+
+.lightbox-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-content {
+  width: 90vw;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain; /* Ensures the whole image is visible */
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  background: #fff;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+  transform: scale(0.9);
+  pointer-events: auto;
+}
+
+.lightbox-overlay.active .lightbox-image {
+  transform: scale(1);
 }

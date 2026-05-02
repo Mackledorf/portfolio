@@ -5,7 +5,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
       <title>Diego Rios</title>
       <meta name="description" content="Portfolio template" />
-      <link rel="stylesheet" href="css/style.css" />
+      <link rel="stylesheet" href="css/style.css?v=lightbox-white-60-1" />
       <style>
         /* Logo-specific smooth scrolling */
         .logo-link {
@@ -44,18 +44,17 @@
                   <small><a href="#creator-bulletin" rel="history">Bulletin</a></small><br />
                   <small><a href="#creator-keycap-design" rel="history">Keycap Design</a></small><br />
                   <small><a href="#creator-creative-posters" rel="history">Creative Posters</a></small><br />
-                  <small><a href="#creator-empty-project" rel="history">empty project</a></small><br />
+                  <small><a href="#creator-retrospreads" rel="history">RetroSpreads</a></small><br />
                   <hr />
                   <h1>Student</h1>
                   <hr />
-                  <small>
+                  <small data-student-nav>
                     <a href="#student-helvetica-type-specimen" rel="history">Helvetica Type Specimen</a><br />
                     <a href="#student-postcard-typology" rel="history">Postcard Typology</a><br />
                     <a href="#student-museum-pamphlets" rel="history">Museum Pamphlets</a><br />
                     <a href="#student-new-york-city-postcards" rel="history">New York City Postcards</a><br />
                     <a href="#student-hippie-staged-photography" rel="history">Hippie Staged Photography</a><br />
-                    <a href="#student-bulletin" rel="history">Bulletin</a>  
-                    <a href="#student-bulletin" rel="history">Magazine Spread</a>  
+                    <a href="#student-magazine-spread" rel="history">Magazine Spread</a>
                   </small>
                   <br />
                   <hr />
@@ -94,6 +93,10 @@
               </button>
               <div class="mobile-nav-backdrop"></div>
               <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+                <a href="#about" class="mobile-nav__identity logo-link" rel="history">
+                  <img src="assets/logo.svg" alt="Diego Rios logotype" />
+                  <small>Diego Julius Rios Highers</small>
+                </a>
                 <hr />
                 <h1>Designer</h1>
                 <hr />
@@ -106,17 +109,17 @@
                 <small><a href="#creator-bulletin" rel="history">Bulletin</a></small><br />
                 <small><a href="#creator-keycap-design" rel="history">Keycap Design</a></small><br />
                 <small><a href="#creator-creative-posters" rel="history">Creative Posters</a></small><br />
-                <small><a href="#creator-empty-project" rel="history">empty project</a></small><br />
+                <small><a href="#creator-retrospreads" rel="history">RetroSpreads</a></small><br />
                 <hr />
                 <h1>Student</h1>
                 <hr />
-                <small>
+                <small data-student-nav>
                   <a href="#student-helvetica-type-specimen" rel="history">Helvetica Type Specimen</a><br />
                   <a href="#student-postcard-typology" rel="history">Postcard Typology</a><br />
                   <a href="#student-museum-pamphlets" rel="history">Museum Pamphlets</a><br />
                   <a href="#student-new-york-city-postcards" rel="history">New York City Postcards</a><br />
                   <a href="#student-hippie-staged-photography" rel="history">Hippie Staged Photography</a><br />
-                  <a href="#student-bulletin" rel="history">Bulletin</a>
+                  <a href="#student-magazine-spread" rel="history">Magazine Spread</a>
                 </small>
                 <hr />
                 <h2><a href="#about" rel="history">About</a></h2>
@@ -138,21 +141,6 @@
               <bodycopy class="bodycopy content content_padding">
                 <div class="page_content">
                   <projectcontent>
-                    <section class="portfolio-section portfolio-section--intro" id="recent-work">
-                      <br />
-                      <div style="text-align: center;">
-                        <div grid-row="" grid-pad="2" grid-gutter="4" grid-responsive="">
-                          <div grid-col="x12" grid-pad="2">
-                            <br /><br /><br /><br /><br /><br /><br /><br /><br />
-                            <span class="media-placeholder media-placeholder--hero" style="--w:2148;--h:821;"></span><br />
-                            <br />
-                            <small class="recent-work-label">Recent Work</small><br /><br /><br /><br />
-                            <br />
-                            <br />  
-                          </div>
-                        </div>
-                      </div>
-                    </section>
                     <section class="portfolio-section portfolio-section--about" id="about" aria-labelledby="about-title">
                       <div class="about-shell">
                         <div class="about-kicker"><small>About</small></div>
@@ -214,19 +202,17 @@
                           <h2>BYLT Basics</h2>
                           <small><i>June-July 2024&semi; January-March 2025 / Creative Marketing Intern / Irvine, CA</i></small>
                         </div>
-                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
-                          <div grid-col="x10" grid-pad="0.5">
+                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media" data-designer-media="designer-bylt-basics">
+                          <div grid-col="x11" grid-pad="0.5">
                             <span class="media-placeholder" style="--w:480;--h:416;"></span>
+                          </div>
+                          <div grid-col="x11" grid-pad="0.5">
                             <span class="media-placeholder" style="--w:1500;--h:2000;"></span>
                           </div>
-                          <div grid-col="x10" grid-pad="0.5">
-                            <span class="media-placeholder" style="--w:4317;--h:5081;"></span>
-                            <span class="media-placeholder" style="--w:2716;--h:1830;"></span>
-                          </div>
-                          <div grid-col="x10" grid-pad="0.5">
-                            <span class="media-placeholder" style="--w:3528;--h:4410;"></span>
-                            <span class="media-placeholder" style="--w:1668;--h:2388;"></span>
-                          </div>
+                        </div>
+                        <div class="portfolio-project__description">
+                          <small>Brief</small>
+                          <p>Designed high-performing ad creative for Meta and TikTok as part of the Growth team. Notable wins include tank bundle ads on Meta generating a 2.23x ROAS, and TikTok ads driving a 25% lift in ROAS and a 35% increase in CTR.</p>
                         </div>
                       </article>
 
@@ -319,77 +305,9 @@
                       <h1>Student</h1>
                       <hr /><br />
 
-                      <article class="portfolio-project" id="student-helvetica-type-specimen">
-                        <div class="portfolio-project__header">
-                          <h2>Helvetica Type Specimen</h2>
-                          <small><i>Student / project placeholder</i></small>
-                        </div>
-                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1080;--h:1350;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:4950;--h:7020;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1080;--h:963;"></span></div>
-                        </div>
-                      </article>
-
-                      <article class="portfolio-project" id="student-postcard-typology">
-                        <div class="portfolio-project__header">
-                          <h2>Postcard Typology</h2>
-                          <small><i>Student / project placeholder</i></small>
-                        </div>
-                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2251;--h:2813;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2251;--h:2814;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:480;--h:380;"></span></div>
-                        </div>
-                      </article>
-
-                      <article class="portfolio-project" id="student-museum-pamphlets">
-                        <div class="portfolio-project__header">
-                          <h2>Museum Pamphlets</h2>
-                          <small><i>Student / project placeholder</i></small>
-                        </div>
-                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1288;--h:1876;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2388;--h:1668;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:636;--h:358;"></span></div>
-                        </div>
-                      </article>
-
-                      <article class="portfolio-project" id="student-new-york-city-postcards">
-                        <div class="portfolio-project__header">
-                          <h2>New York City Postcards</h2>
-                          <small><i>Student / project placeholder</i></small>
-                        </div>
-                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1440;--h:1440;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:4557;--h:1635;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:2480;--h:3508;"></span></div>
-                        </div>
-                      </article>
-
-                      <article class="portfolio-project" id="student-hippie-staged-photography">
-                        <div class="portfolio-project__header">
-                          <h2>Hippie Staged Photography</h2>
-                          <small><i>Student / project placeholder</i></small>
-                        </div>
-                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:809;--h:1218;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:900;--h:1200;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1920;--h:1400;"></span></div>
-                        </div>
-                      </article>
-
-                      <article class="portfolio-project" id="student-bulletin">
-                        <div class="portfolio-project__header">
-                          <h2>Bulletin</h2>
-                          <small><i>Student / project placeholder</i></small>
-                        </div>
-                        <div grid-row="" grid-pad="0.5" grid-gutter="1" grid-responsive="" class="portfolio-project__media">
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:3081;--h:2761;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:1697;--h:2000;"></span></div>
-                          <div grid-col="x10" grid-pad="0.5"><span class="media-placeholder" style="--w:3840;--h:2160;"></span></div>
-                        </div>
-                      </article>
+                      <div class="student-projects" data-student-projects>
+                        <p class="portfolio-project__media-state">Loading student work.</p>
+                      </div>
                     </section>
                   </projectcontent>
                 </div>
@@ -475,4 +393,7 @@
         });
       }
     </script>
+    <script type="module" src="js/project-media.js?v=bylt-two-column-1"></script>
+    <script type="module" src="js/student-projects.js?v=student-work-board-3"></script>
+    <script src="js/lightbox.js"></script>
   </html>
