@@ -641,6 +641,30 @@ projectcontent {
   width: 100%;
 }
 
+.portfolio-project__media--banner-grid {
+  display: block;
+}
+
+.portfolio-project__media--banner-grid[grid-gutter] {
+  margin: 0;
+}
+
+.portfolio-project__media--banner-grid[grid-pad] {
+  padding: 0;
+}
+
+.portfolio-project__banner-row {
+  width: 100%;
+}
+
+.portfolio-project__image--banner {
+  width: 100%;
+}
+
+.portfolio-project__image-grid {
+  width: 100%;
+}
+
 .portfolio-project__media .media-placeholder + .media-placeholder,
 .portfolio-project__media .image-gallery--placeholder + .media-placeholder,
 .portfolio-project__media .media-placeholder + .image-gallery--placeholder {

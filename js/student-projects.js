@@ -54,7 +54,6 @@ function createStudentArticle(project) {
   copy.className = 'student-project__copy';
   copy.appendChild(createProjectHeader(project));
   copy.appendChild(createCopySection('Brief', project.brief));
-  copy.appendChild(createCopySection('Process', project.process));
 
   layout.append(media, copy);
   article.appendChild(layout);

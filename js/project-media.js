@@ -1,4 +1,4 @@
-import CONFIG from '../config.js?v=bylt-two-column-1';
+import CONFIG from '../config.js?v=creator-keycaps-1';
 import { getChannelContents } from './arena.js';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -33,6 +33,8 @@ async function hydrateProject(project) {
 
     if (project.layout === 'single-artifact' || article.classList.contains('student-project')) {
       renderSimpleImages(media, projectImages);
+    } else if (getBannerImageCount(project) > 0) {
+      setupResponsiveProjectImages(media, projectImages, project, renderBannerProjectImages);
     } else {
       setupResponsiveProjectImages(media, projectImages, project);
     }
@@ -44,19 +46,19 @@ async function hydrateProject(project) {
   }
 }
 
-function setupResponsiveProjectImages(media, images, project) {
+function setupResponsiveProjectImages(media, images, project, renderer = renderProjectImages) {
   const desktopColumns = project.columns ?? 3;
   const mobileColumns = project.mobileColumns ?? desktopColumns;
   const mobileBreakpoint = project.mobileBreakpoint ?? 980;
 
   if (mobileColumns === desktopColumns) {
-    renderProjectImages(media, images, desktopColumns);
+    renderer(media, images, desktopColumns, project);
     return;
   }
 
   const mobileQuery = window.matchMedia(`(max-width: ${mobileBreakpoint}px)`);
   const render = () => {
-    renderProjectImages(media, images, mobileQuery.matches ? mobileColumns : desktopColumns);
+    renderer(media, images, mobileQuery.matches ? mobileColumns : desktopColumns, project);
   };
 
   render();
@@ -82,6 +84,7 @@ function sliceProjectImages(images, project) {
 }
 
 function renderProjectImages(media, images, columnCount) {
+  media.classList.remove('portfolio-project__media--banner-grid');
   const gridColumn = getGridColumnValue(columnCount);
   const columns = Array.from({ length: columnCount }, () => {
     const column = document.createElement('div');
@@ -96,6 +99,69 @@ function renderProjectImages(media, images, columnCount) {
   });
 
   media.replaceChildren(...columns);
+}
+
+function renderBannerProjectImages(media, images, columnCount, project) {
+  media.classList.add('portfolio-project__media--banner-grid');
+
+  const bannerCount = getBannerImageCount(project);
+  const bannerRow = createBannerRow(images.slice(0, bannerCount));
+  const galleryImages = images.slice(bannerCount);
+
+  if (galleryImages.length === 0) {
+    media.replaceChildren(bannerRow);
+    return;
+  }
+
+  const grid = document.createElement('div');
+  grid.setAttribute('grid-row', '');
+  grid.setAttribute('grid-pad', '0.5');
+  grid.setAttribute('grid-gutter', '1');
+  grid.setAttribute('grid-responsive', '');
+  grid.className = 'portfolio-project__image-grid';
+
+  const gridColumn = getGridColumnValue(columnCount);
+  const columns = Array.from({ length: columnCount }, () => {
+    const column = document.createElement('div');
+    column.setAttribute('grid-col', gridColumn);
+    column.setAttribute('grid-pad', '0.5');
+    column.className = 'portfolio-project__media-column';
+    return column;
+  });
+
+  galleryImages.forEach((block, index) => {
+    columns[index % columnCount].appendChild(renderProjectImage(block, index + bannerCount));
+  });
+
+  grid.append(...columns);
+  media.replaceChildren(bannerRow, grid);
+}
+
+function createBannerRow(images) {
+  const row = document.createElement('div');
+  row.setAttribute('grid-row', '');
+  row.setAttribute('grid-pad', '0.5');
+  row.setAttribute('grid-gutter', '1');
+  row.setAttribute('grid-responsive', '');
+  row.className = 'portfolio-project__banner-row';
+
+  images.forEach((block, index) => {
+    const column = document.createElement('div');
+    column.setAttribute('grid-col', 'x12');
+    column.setAttribute('grid-pad', '0.5');
+    column.className = 'portfolio-project__banner-column';
+
+    const banner = renderProjectImage(block, index);
+    banner.classList.add('portfolio-project__image--banner');
+    column.appendChild(banner);
+    row.appendChild(column);
+  });
+
+  return row;
+}
+
+function getBannerImageCount(project) {
+  return Number.isFinite(project.bannerImages) ? project.bannerImages : 0;
 }
 
 function getGridColumnValue(columnCount) {
